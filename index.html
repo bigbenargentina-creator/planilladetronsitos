@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rellenar planilla</title>
+<style>
+:root{--bg:#12131f;--card:#1c1e30;--card2:#25283f;--fg:#ecebf5;--mut:#9a9cb8;--ac:#e0b24a;--bd:#2f3350;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:5px;padding:10px 10px;background:var(--card);border-bottom:1px solid var(--bd)}
+h1{flex:1;font-size:17px;margin:0}
+.est{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--bd);border-radius:20px;background:var(--card2);color:var(--mut);font-size:13px;padding:7px 12px}
+.est.ok{color:var(--ok);border-color:var(--ok)}.est.mal{color:var(--warn);border-color:var(--warn)}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+details,.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:10px 0}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+label{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+input[type=text],input[type=password]{width:100%;padding:11px;margin-top:3px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{flex:1;min-width:130px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--card2);color:var(--fg);font-size:15px;cursor:pointer}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#12131f;font-weight:700}
+.btn:disabled{opacity:.5}
+.nota{color:var(--mut);font-size:14px;line-height:1.45;margin:8px 0}.err{color:var(--warn)}.ok{color:var(--ok)}
+h2{font-size:16px;color:var(--ac);margin:22px 0 4px;border-bottom:1px solid var(--bd);padding-bottom:4px}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0}
+.it.falta{border-color:var(--warn)}
+.it .t{font-weight:600;font-size:15px}.it .s{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.asp{font-size:13px;color:var(--mut);margin:4px 0 4px 8px}
+[hidden]{display:none!important}
+.ov{position:fixed;inset:0;background:#000a;z-index:30}.dm{width:78%;max-width:320px;height:100%;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:10px}.dm .btn{text-align:left;flex:none}
+.hb{border:1px solid var(--bd);border-radius:20px;background:var(--card2);color:var(--fg);font-size:14px;padding:6px 8px;cursor:pointer}
+.hb span{color:var(--ac);font-weight:700}
+h1{min-width:0;overflow:hidden;white-space:nowrap;font-size:15px}
+.rv{white-space:pre-wrap;font-size:14px;line-height:1.5;margin:4px 0}
+mark{background:#f59e0b33;color:var(--fg);border-bottom:2px solid var(--warn);border-radius:3px;padding:0 2px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--ac);border-radius:16px;background:var(--card2);color:var(--ac);padding:8px 12px;font-size:14px;cursor:pointer}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90%;text-align:center}#toast.show{opacity:1}
+textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px;line-height:1.45;resize:vertical}
+.cuatro{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cuatro button{padding:18px 8px;border:0;border-radius:12px;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.cuatro .azul{background:#1d4ed8}.cuatro .rojo{background:#dc2626}.cuatro .verde{background:#4d7c0f}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12131f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><button class="hb" id="bmenu">☰</button><h1>Rellenar planilla</h1><button class="hb" id="brev" hidden>⚠ <span id="nrev">0</span></button><button class="hb" id="bgua" hidden>💾 <span id="ngua">0</span></button><button class="hb" id="bpar" hidden>🔁 <span id="npar">0</span></button><button class="hb" id="bast" hidden>🪐 <span id="nast">0</span></button></header>
+<main>
+<div id="vPlan">
+<div class="cuatro">
+  <button id="bweb" class="azul">AKP Dracónica</button>
+  <button id="bred" class="rojo">web worker</button>
+  <button id="bact" class="verde">actualización</button>
+  <button id="bbaj" class="azul">salvar</button>
+</div>
+<div class="box">
+  <b>🛟 Respaldo de lo que vas completando</b>
+  <p class="nota" id="rst">…</p>
+  <div class="btns"><button class="btn pri" id="brsg">⬇ Guardar respaldo (.json)</button><button class="btn" id="brsa">📂 Abrir respaldo…</button></div>
+  <input type="file" id="frs" accept=".json,application/json" hidden>
+</div>
+<div class="box">
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <input type="file" id="fAct" accept=".json,application/json" hidden>
+  <div class="btns"><button id="go" hidden></button><button class="btn" id="bpaq" disabled>📦 Archivo para Informes de tránsitos (.json)</button></div>
+  <p class="nota" id="res"></p>
+</div>
+
+<div id="out" class="btns" hidden>
+  <button class="btn pri" id="bjson">⬇ Planilla rellenada (.json)</button>
+  <button class="btn" id="bdoc">⬇ Word (.docx)</button><button class="btn" id="bord">⬇ Informe ordenado (.docx)</button>
+</div>
+<div id="lista"></div>
+</div>
+<div id="vRev" hidden></div>
+<div id="vAst" hidden></div>
+<div id="vConf" hidden></div>
+<div id="vLst" hidden></div>
+<div id="toast"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3500); }
+const h = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); k.flat().forEach(x => x != null && e.append(x)); return e; };
+const SIG = ['aries','tauro','geminis','cancer','leo','virgo','libra','escorpio','sagitario','capricornio','acuario','piscis'];
+// id de la otra app -> nombre usado en las claves del archivo (Rahu = Nodo Norte, Ketu = Nodo Sur)
+const AST = { Sun:'sol', Moon:'luna', Mercury:'mercurio', Venus:'venus', Mars:'marte', Jupiter:'jupiter', Saturn:'saturno', Uranus:'urano', Neptune:'neptuno', Pluto:'pluton', Rahu:'nodo-norte', Ketu:'nodo-sur', Ceres:'ceres', Juno:'juno', Vesta:'vesta', Pallas:'palas', Hygiea:'hygiea', Lilith:'lilith', Selene:'selene' };
+const claveNube = i => i.clave_nube;
+// Astros con "partes" (Mercurio, Venus): cada aparición en la planilla usa una parte distinta, la 1ª sale del archivo; las demás, del respaldo
+function asignar(){
+  const mx = partesCfg(), cont = {};
+  P.instrucciones.map((i, n) => [i, n]).filter(([i]) => i.accion === 'rellenar_con_base')
+    .sort((a, b) => a[0].desde.localeCompare(b[0].desde) || a[1] - b[1]).forEach(([i]) => {
+      const b = `${AST[i.astro_id]}-${SIG[i.signo_n - 1]}-${i.casa}`, m = mx[AST[i.astro_id]] || 1;
+      i.clave_nube = b; i.maxp = m; i.v = m > 1; i.parte = i.v ? (cont[b] = (cont[b] || 0) + 1) : 1;
+    });
+}
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fch = s => { const [a, m, d] = s.split('-'); return `${+d} ${MES[m - 1]} ${a}`; };
+const rango = i => i.desde === i.hasta ? fch(i.desde) : `${fch(i.desde)} → ${fch(i.hasta)}`;
+const ASP = { conjuncion:'conjunción', oposicion:'oposición', cuadratura:'cuadratura', trigono:'trígono', sextil:'sextil' };
+
+// ---- Planilla ----
+let P = null, T = {};
+// ---- Respaldo: lo que vas completando se guarda solo en este dispositivo y se puede bajar/abrir como archivo .json ----
+const KRS = 'respaldo_planilla_v1';
+const RS0 = () => ({ app: 'rellenar_planilla', version: 11, partes: {}, informes: {}, planillas: {}, ultima: '', listas: {} });
+let RS = (() => { try { const o = JSON.parse(localStorage.getItem(KRS)); if (o && o.app === 'rellenar_planilla') return { ...RS0(), ...o }; } catch {} return RS0(); })();
+RS.salvado = RS.salvado || { i: {}, p: {} };
+let tmRS = null, avRS = false, archRS = 0; try { archRS = +localStorage.getItem('respaldo_archivo') || 0; } catch {}
+const idPlan = p => `${p.informe?.inicio || ''}|${p.informe?.fin || ''}|${p.informe?.natal || ''}`;
+const PL = () => RS.planillas[PID] ||= { rellenos: {} };
+const fechaH = t => new Date(t).toLocaleString('es-AR');
+function estadoRS(){
+  const e = $('#rst'); if (!e) return;
+  e.className = 'nota' + (!archRS || Date.now() - archRS > 864e5 ? ' err' : '');
+  e.textContent = `Guardado automático en este dispositivo: ${RS.guardado ? fechaH(RS.guardado) : '—'}. Archivo de respaldo: ${archRS ? fechaH(archRS) : 'todavía no bajaste ninguno'}.`;
+}
+function guardarRS(ya){
+  clearTimeout(tmRS);
+  const f = () => {
+    try { if (P && PID){ PL().planilla = P; RS.ultima = PID; } RS.listas = Object.fromEntries(Object.keys(EDS).map(e => [e, getL(e)])); RS.guardado = Date.now(); localStorage.setItem(KRS, JSON.stringify(RS)); estadoRS(); }
+    catch { if (!avRS){ avRS = true; toast('⚠ No se pudo guardar en este dispositivo: bajá el respaldo (.json) seguido.'); } }
+  };
+  if (ya) f(); else tmRS = setTimeout(f, 400);
+}
+addEventListener('pagehide', () => guardarRS(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) guardarRS(true); });
+const llenar = (a, b) => { Object.entries(b || {}).forEach(([k, v]) => { if (v && typeof v === 'object' && !Array.isArray(v)){ if (typeof a[k] !== 'object' || a[k] === null) a[k] = {}; llenar(a[k], v); } else if (a[k] === undefined || a[k] === '') a[k] = v; }); };
+function bajarRS(){
+  guardarRS(true);
+  bajar(new Blob([JSON.stringify({ ...RS, exportado: Date.now() }, null, 1)], { type: 'application/json' }), `${new Date().toISOString().slice(0, 10)}_${String(new Date().getHours()).padStart(2, '0')}${String(new Date().getMinutes()).padStart(2, '0')}_respaldo_planilla.json`);
+  archRS = Date.now(); try { localStorage.setItem('respaldo_archivo', archRS); } catch {} estadoRS();
+}
+async function abrirRS(f){
+  try {
+    const o = JSON.parse(await f.text()); if (o.app !== 'rellenar_planilla' || !o.partes) throw new Error('ese archivo no es un respaldo de esta app');
+    const lis = o.listas || {}; delete o.listas;
+    llenar(RS, o);   // completa lo que falta; no pisa lo que ya hay en este dispositivo
+    Object.entries(lis).forEach(([e, v]) => { if (EDS[e]) try { if (localStorage.getItem(EDS[e].k) === null) localStorage.setItem(EDS[e].k, v); } catch {} }); RG = null;
+    if (!P && RS.planillas[RS.ultima] && RS.planillas[RS.ultima].planilla) abrirPlanilla(RS.planillas[RS.ultima].planilla, true);
+    else if (P && Object.keys(R).length){ restaurar(ENC); contar(); dibujar(); actualizar(); }
+    guardarRS(true); toast('Respaldo abierto: se completó lo que faltaba');
+  } catch (e){ toast('No se pudo abrir: ' + e.message); }
+}
+$('#brsg').onclick = bajarRS; $('#brsa').onclick = () => $('#frs').click();
+$('#frs').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) abrirRS(f); };
+
+// ---- Planilla ----
+function abrirPlanilla(obj, recuperada){
+  P = obj; PID = idPlan(P); asignar();
+  const n = P.instrucciones.filter(i => i.accion === 'rellenar_con_base').length, g = Object.keys(PL().rellenos).length + Object.keys(RS.informes).length + Object.values(RS.partes).reduce((a, o) => a + Object.keys(o).length, 0);
+  $('#res').className = 'nota'; $('#res').textContent = `${recuperada ? 'Planilla recuperada de este dispositivo' : 'Planilla cargada'}: ${P.informe?.inicio || ''} → ${P.informe?.fin || ''} · ${n} campos para completar.` + (g ? ` Hay ${g} textos tuyos guardados que se restauran al rellenar.` : '');
+  $('#go').disabled = false; $('#bpaq').disabled = false; T = {}; $('#lista').innerHTML = ''; $('#out').hidden = true; $('#brev').hidden = $('#bgua').hidden = $('#bpar').hidden = true; R = {}; ENC = {}; CARGADO = true; restaurar(ENC); contar(); $('#out').hidden = false; $('#brev').hidden = $('#bgua').hidden = $('#bpar').hidden = $('#bast').hidden = false; dibujar(); actualizar(); ver('Plan'); guardarRS();
+}
+// ---- Importar archivos de las otras apps ----
+// colocar: escribe un texto solo si está vacío, o si "reemplazar" es true. Con real=false solo cuenta (para mostrar antes de aplicar).
+const vacio = s => !(s || '').trim();
+const claveDeInstr = i => i.clave_nube || `${AST[i.astro_id]}-${SIG[i.signo_n - 1]}-${i.casa}`;
+function colocar(obj, k, t, reemplazar, real, c){
+  const actual = obj[k] || '';
+  if (t === actual) return;
+  if (!vacio(actual) && !reemplazar){ c.ya++; return; }
+  if (vacio(actual)) c.nuevo++; else c.cambio++;
+  if (real) obj[k] = t;
+}
+// Planilla de Informes de tránsitos (formato planilla_para_transitos): base → informes/partes; manuales → la planilla
+function importarTransitos(o, reemplazar, real = true){
+  const rel = o.rellenos || {}, c = { nuevo: 0, cambio: 0, ya: 0 };
+  const pl = real ? (RS.planillas[idPlan(o)] ||= { rellenos: {} }) : (RS.planillas[idPlan(o)] || { rellenos: {} });
+  o.instrucciones.forEach(i => {
+    if (!i.campo) return;
+    const k = i.tipo === 'aspecto_largo' ? `asp|${i.astro_id}|${i.aspecto}|${i.con_id}|${i.origen}|${i.desde}` : i.campo;
+    const t = rel[k]; if (vacio(t)) return;
+    if (i.accion !== 'rellenar_con_base'){ colocar(pl.rellenos, k, t, reemplazar, real, c); return; }
+    if (i.maxp && i.parte > i.maxp) return;   // partes que la planilla ya no usa
+    const b = claveDeInstr(i);
+    if (i.v && i.parte > 1){ const pt = real ? (RS.partes[b] ||= {}) : (RS.partes[b] || {}); colocar(pt, i.parte, t, reemplazar, real, c); }
+    else colocar(RS.informes, b, t, reemplazar, real, c);
+  });
+  return c;
+}
+// Respaldo de Informes astrológicos (y archivo de la planilla): "clave" → informe; "clave-vN" → parte N
+function importarOlenka(o, reemplazar, real = true){
+  const c = { nuevo: 0, cambio: 0, ya: 0 };
+  Object.entries(o.informes || {}).forEach(([k, v]) => {
+    const t = (v && typeof v === 'object' ? v.texto : v) || '';
+    if (vacio(t)) return;
+    const m = k.match(/^(.+)-v(\d+)$/), b = m ? m[1] : k, n = m ? +m[2] : 1;
+    if (n > 1){ const pt = real ? (RS.partes[b] ||= {}) : (RS.partes[b] || {}); colocar(pt, n, t, reemplazar, real, c); }
+    else colocar(RS.informes, b, t, reemplazar, real, c);
+  });
+  const ex = o.extras || {};
+  Object.entries(ex.planillas || {}).forEach(([id, p]) => Object.entries((p && p.rellenos) || {}).forEach(([campo, t]) => {
+    if (vacio(t)) return;
+    const pl = real ? (RS.planillas[id] ||= { rellenos: {} }) : (RS.planillas[id] || { rellenos: {} });
+    colocar(pl.rellenos || (pl.rellenos = {}), campo, t, reemplazar, real, c);
+  }));
+  if (real) Object.entries(ex.listas || {}).forEach(([e, v]) => { if (typeof EDS !== 'undefined' && EDS[e]) try { if (localStorage.getItem(EDS[e].k) === null) localStorage.setItem(EDS[e].k, v); } catch {} });
+  return c;
+}
+// Aplica cualquiera de los dos formatos. Devuelve null si el archivo no es de ninguno.
+function importarArchivo(o, reemplazar, real){
+  if (o.app === 'informes-astro' && o.informes && typeof o.informes === 'object') return importarOlenka(o, reemplazar, real);
+  if (o.formato === 'planilla_para_transitos' && Array.isArray(o.instrucciones)) return importarTransitos(o, reemplazar, real);
+  return null;
+}
+const textoCuenta = c => `${c.nuevo} nuevos, ${c.cambio} reemplazados, ${c.ya} ya tenías otro texto (se dejó el tuyo)`;
+
+// Bajar la versión nueva de lo que capturaste, en formato de Informes astrológicos (lo lee Olenka y esta planilla)
+function bajarInformes(){
+  const informes = {}, ahora = new Date(), t = Date.now();
+  Object.entries(RS.informes).forEach(([k, v]) => { if (!vacio(v)) informes[k] = { texto: v, updatedAt: t }; });
+  Object.entries(RS.partes).forEach(([b, o]) => Object.entries(o).forEach(([n, v]) => { if (+n > 1 && !vacio(v)) informes[`${b}-v${n}`] = { texto: v, updatedAt: t }; }));
+  guardarRS(true);
+  const extPl = {}; Object.entries(RS.planillas).forEach(([id, p]) => { if (p && p.rellenos && Object.keys(p.rellenos).length) extPl[id] = { rellenos: p.rellenos }; });
+  const extras = { planillas: extPl, listas: RS.listas, ultima: RS.ultima };
+  RS.salvado = { i: Object.fromEntries(Object.entries(RS.informes).filter(([, v]) => !vacio(v)).map(([k, v]) => [k, v.trim()])), p: JSON.parse(JSON.stringify(RS.partes)) }; guardarRS(true);
+  const pd = n => String(n).padStart(2, '0');
+  const nombre = `${ahora.getFullYear()}-${pd(ahora.getMonth() + 1)}-${pd(ahora.getDate())}_${pd(ahora.getHours())}${pd(ahora.getMinutes())}_planilla.json`;
+  bajarBlob(new Blob([JSON.stringify({ app: 'informes-astro', version: 2, fecha: ahora.toISOString(), origen: 'rellenar_planilla', informes, extras })], { type: 'application/json' }), nombre);
+  actualizar();
+  toast(`Archivo bajado: ${nombre} · ${Object.keys(informes).length} informes. Borrá los anteriores.`);
+}
+function bajarBlob(blob, nombre){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.append(a); a.click(); a.remove(); }
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    const c = importarArchivo(o, false, true);
+    if (c){ guardarRS(true); if (!Array.isArray(o.instrucciones)){ $('#res').className = 'nota'; $('#res').textContent = 'Traído: ' + textoCuenta(c); toast('Importado'); if (P && CARGADO){ restaurar(ENC); contar(); dibujar(); actualizar(); } return; } }
+    if (!Array.isArray(o.instrucciones)) throw 0;
+    abrirPlanilla(o);
+    if (c) $('#res').textContent += ' Traído con la planilla: ' + textoCuenta(c) + '.';
+  }
+  catch { P = null; $('#go').disabled = true; $('#res').className = 'nota err'; $('#res').textContent = 'Ese archivo no es una planilla ni un archivo de informes.'; }
+};
+// Botón Actualizar: el archivo más nuevo reemplaza los textos viejos, pero antes muestra cuántos cambian
+$('#bact').onclick = () => $('#fAct').click();
+$('#bweb').onclick = () => $('#file').click();
+$('#bred').onclick = () => $('#file').click();
+$('#bbaj').onclick = bajarInformes;
+$('#fAct').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    const c0 = importarArchivo(o, true, false);
+    if (!c0) throw new Error('ese archivo no es de informes ni de planilla');
+    // No se borra nada de lo que hay aquí. Lo vacío se completa; lo distinto solo se reemplaza si lo confirmás.
+    const reemplazar = c0.cambio > 0 && confirm(`${f.name} trae ${c0.nuevo} textos nuevos y ${c0.cambio} distintos a los que hay aquí.\n\nAceptar = usar los del archivo en esos ${c0.cambio}.\nCancelar = dejar los tuyos (solo se completa lo vacío).`);
+    const c = importarArchivo(o, reemplazar, true);
+    Object.entries(o.informes || {}).forEach(([k, v]) => { const t = ((v && typeof v === 'object' ? v.texto : v) || '').trim(); if (!t) return; const m = k.match(/^(.+)-v(\d+)$/); if (m) (RS.salvado.p[m[1]] ||= {})[m[2]] = t; else RS.salvado.i[k] = t; });
+    guardarRS(true);
+    if (P && CARGADO){ restaurar(ENC); contar(); dibujar(); actualizar(); }
+    toast('Actualizado: ' + textoCuenta(c));
+  } catch (err){ toast('No se pudo actualizar: ' + err.message); }
+};
+// Arma los textos de cada campo: lo de internet primero; lo que escribiste vos (respaldo) completa o reemplaza; las apariciones 2, 3, 4… de Mercurio/Venus salen del respaldo
+function restaurar(enc){
+  const S = PL().rellenos; T = {};
+  P.instrucciones.forEach(i => {
+    if (!i.campo) return; const k = claveNube(i);
+    T[i.campo] = i.accion !== 'rellenar_con_base' ? (S[i.campo] || '') : (i.v && i.parte > 1) ? (i.parte > i.maxp ? '' : parteRaw(i)) : (RS.informes[k] !== undefined ? RS.informes[k] : (enc[k] || ''));
+  });
+}
+
+let ENC = {}, R = {}, IGN = new Set(), SEL = null, D = {}, RG = null, CARGADO = false, PID = '';
+const rk = i => i.v && i.parte > 1 ? `${i.clave_nube}#${i.parte}` : claveNube(i);   // apariciones 2, 3, 4… de un astro con partes: campo propio, guardado en el respaldo
+const claves = () => [...new Set(P.instrucciones.filter(i => i.accion === 'rellenar_con_base').map(claveNube))];
+const vacios = () => claves().filter(k => !ENC[k] && !P.instrucciones.some(i => i.accion === 'rellenar_con_base' && claveNube(i) === k && !(i.v && i.parte > 1) && (T[i.campo] || '').trim()));
+const parteRaw = i => (RS.partes[i.clave_nube] || {})[i.parte] || '';
+const parteTxt = i => i.parte > i.maxp ? '' : parteRaw(i).trim();
+const sinParte = () => P.instrucciones.filter(i => i.accion === 'rellenar_con_base' && i.v && i.parte > 1 && !parteTxt(i));
+const QP = 'quiron-aries-4';   // en el archivo las partes van en una sola clave: { "mercurio-leo-2": ["parte 1", "parte 2", ...] } (la parte 1 no se usa: sale del informe)
+let PT0 = {};   // copia de lo que hay en el archivo
+const listaPartes = b => { const o = RS.partes[b] || {}, a = (PT0[b] || []).slice(); Object.keys(o).forEach(n => { if (+n > 1 && (o[n] || '').trim()){ while (a.length < +n) a.push(''); a[n - 1] = o[n].trim(); } }); return a; };
+const pendP = () => Object.keys(RS.partes).filter(b => Object.keys(RS.partes[b]).some(n => +n > 1 && (RS.partes[b][n] || '').trim() && RS.partes[b][n].trim() !== ((RS.salvado.p[b] || {})[n] || '').trim()));
+function contar(){
+  const base = P.instrucciones.filter(i => i.accion === 'rellenar_con_base'), f = vacios(), nv = sinParte().length;
+  $('#res').className = 'nota' + (f.length || nv ? '' : ' ok');
+  $('#res').textContent = `${base.filter(i => (T[i.campo] || '').trim()).length} de ${base.length} campos completos. ` + (f.length ? `Faltan ${f.length} informes: ${f.join(', ')}. ` : '') + (nv ? `Faltan ${nv} partes (ícono 🔁).` : '') + (f.length || nv ? '' : 'No falta nada ✅');
+}
+const ver = (v, sc = true) => { ['Plan', 'Rev', 'Conf', 'Lst', 'Ast'].forEach(n => $('#v' + n).hidden = n !== v); if (sc) scrollTo(0, 0); };
+const tit = i => `${i.astro} · Casa ${i.casa} · ${i.signo}` + (i.maxp > 1 ? ' · parte ' + i.parte : '');
+const txtDe = k => T[R[k][0].i.campo] || '';
+const pend = () => Object.keys(R).filter(k => { if (k.includes('#')) return false; const t = txtDe(k).trim(); return t && t !== (RS.salvado.i[k] || ENC[k] || '').trim(); });
+function persistirManual(c, v){ const r = PL().rellenos; if ((v || '').trim()) r[c] = v; else delete r[c]; guardarRS(); }
+function persistir(k, txt){   // todo lo que escribís queda en el respaldo al instante
+  const t = (txt || '').trim();
+  if (k.includes('#')){ const [b, n] = k.split('#'), o = RS.partes[b] ||= {}; if (t) o[n] = txt; else delete o[n]; if (!Object.keys(o).length) delete RS.partes[b]; }
+  else if (t && t !== (ENC[k] || '').trim()) RS.informes[k] = txt; else delete RS.informes[k];
+  guardarRS();
+}
+function sync(k, txt, salvo){ R[k].forEach(x => { T[x.i.campo] = txt; if (x.ta !== salvo) x.ta.value = txt; pintar(x); }); persistir(k, txt); }
+function pintar(e){
+  const i = e.i, k = rk(i), txt = (T[i.campo] || '').trim();
+  if (k.includes('#')){
+    const sob = i.parte > i.maxp; e.card.className = 'it' + (txt && !sob ? '' : ' falta');
+    e.sub.textContent = sob ? `⚠ supera el máximo de ${i.maxp} partes (subilo en ☰ → Partes)` : txt ? `🔁 parte ${i.parte} · guardada en el respaldo` : `⚠ falta la parte ${i.parte} de ${i.clave_nube} · completala en 🔁 (queda en el respaldo, no en el archivo)`;
+    return;
+  }
+  const enNube = !!ENC[k], cambio = txt && txt !== (ENC[k] || '').trim();
+  e.card.className = 'it' + (!enNube && !txt ? ' falta' : '');
+  e.sub.textContent = enNube ? '☁ ' + k + (i.v ? ' · parte 1' : '') + (cambio ? ' · cambios pendientes' : '') : (CARGADO ? '⚠ falta en el archivo: ' : '⚠ sin conexión, no se pudo leer: ') + k + (txt ? ' · guardado en el respaldo, pendiente de subir' : '');
+}
+
+// ---- Lista de palabras a revisar (se edita desde la pantalla ⚠) ----
+const LISTA0 = String.raw`cabe destacar = Ten en cuenta que | Presta atención a que | Algo a tener en cuenta
+es fundamental = es importante | es clave | conviene
+en última instancia = en definitiva | al final
+danza cósmica = movimiento de los astros | juego de energías
+tapiz = entramado | trama
+equilibrio = estabilidad | armonía | punto medio
+adquiere = da | suma | obtiene
+adquieres = das | sumas | obtienes
+pide = requiere | necesita | exige
+pides = requieres | necesitas | exiges
+pedir = requerir | necesitar | exigir
+ganas de = deseo de | impulso de | interés por
+ganas = obtienes | consigues | logras
+navegar = recorrer | atravesar | transitar
+desentrañar = descifrar | comprender | aclarar
+invita a = te lleva a | propone | te anima a
+multifacético = variado | complejo
+resonar = coincidir | sintonizar
+empoderar = fortalecer | dar fuerza
+vos = tú
+tenés = tienes
+querés = quieres
+podés = puedes
+sabés = sabes
+sos = eres
+hacés = haces
+ponés = pones
+decís = dices
+sentís = sientes
+venís = vienes
+prestá = presta
+mirá = mira
+cuidá = cuida
+evitá = evita
+/(?:Sol|Luna|Mercurio|Venus|Marte|Júpiter|Saturno|Urano|Neptuno|Plutón|Rahu|Ketu) en aspecto/
+/aspecto con/
+/\*+|#+|—/`;
+const ASTROS0 = 'Sol\nLuna\nMercurio\nVenus\nMarte\nJúpiter\nSaturno\nUrano\nNeptuno\nPlutón\nRahu\nKetu\nNodo Norte\nNodo Sur\nCeres\nJuno\nVesta\nPalas\nHygiea\nLilith\nSelene';
+const PARTES0 = 'mercurio = 4\nvenus = 2';
+const EDS = {
+  palabras: { t: '📝 Palabras y sinónimos', k: 'lista_rev', d: LISTA0, ay: 'Una por línea: palabra o frase = opción 1 | opción 2. Sin " = " solo se marca. Entre barras /…/ es un patrón.' },
+  astros: { t: '🪐 Astros que no deben aparecer', k: 'lista_astros', d: ASTROS0, ay: 'Un nombre por línea. Si aparece en un informe, se marca como error en ⚠ y en 💾. Agregá los que falten.' },
+  partes: { t: '🔀 Partes por astro', k: 'lista_partes', d: PARTES0, ay: 'astro = cantidad máxima de partes (en minúscula y sin tildes, como en la clave). Esos astros se completan en el ícono 🔁: la aparición 1 usa el informe del archivo y las apariciones 2, 3, 4… se escriben a mano y se guardan en el archivo (💾) y en el respaldo.' }
+};
+const getL = e => { let v = null; try { v = localStorage.getItem(EDS[e].k); } catch {} return v ?? EDS[e].d; };
+const partesCfg = () => Object.fromEntries(getL('partes').split('\n').map(l => l.split('=').map(x => x.trim())).filter(a => a[0] && +a[1] > 0).map(a => [a[0], +a[1]]));
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const reglas = () => RG ||= [...getL('palabras').split('\n').map(l => l.trim()).filter(Boolean).map((raw, n) => {
+  const p = raw.indexOf(' = '), k = (p < 0 ? raw : raw.slice(0, p)).trim(), o = p < 0 ? [] : raw.slice(p + 3).split('|').map(x => x.trim()).filter(Boolean);
+  try {
+    const re = k.length > 2 && k[0] === '/' && k.endsWith('/') ? new RegExp(k.slice(1, -1), 'giu')
+      : new RegExp((/^\p{L}/u.test(k) ? '(?<![\\p{L}\\p{N}])' : '') + reEsc(k) + (/\p{L}$/u.test(k) ? '(?![\\p{L}\\p{N}])' : ''), 'giu');
+    return { n, k, o, re, raw };
+  } catch { return null; }
+}).filter(Boolean), ...[getL('astros').split('\n').map(x => x.trim()).filter(Boolean)].filter(a => a.length)
+  .map(a => ({ n: 'astro', k: 'astros', o: [], astro: true, re: new RegExp('(?<![\\p{L}\\p{N}])(?:' + a.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}])', 'giu') }))];
+function marcas(k, txt){
+  const out = [];
+  reglas().forEach(r => { if (!r.astro && !IGN.has(k + '|' + r.n)) for (const m of txt.matchAll(r.re)) if (m[0]) out.push({ ini: m.index, fin: m.index + m[0].length, t: m[0], r }); });
+  out.sort((a, b) => a.ini - b.ini || b.fin - a.fin);
+  const f = []; let ult = -1; out.forEach(m => { if (m.ini >= ult){ f.push(m); ult = m.fin; } }); return f;
+}
+const caso = (o, n) => /^\p{Lu}/u.test(o) ? n[0].toUpperCase() + n.slice(1) : n[0].toLowerCase() + n.slice(1);
+function actualizar(){
+  $('#ngua').textContent = pend().length + pendP().length; $('#nrev').textContent = Object.keys(R).reduce((a, k) => a + marcas(k, txtDe(k)).length, 0);
+  $('#npar').textContent = P ? sinParte().length : 0;
+  $('#nast').textContent = Object.keys(R).filter(k => astrosEn(txtDe(k)).length).length;
+}
+function aplicar(k, m, op){
+  const t = txtDe(k);
+  sync(k, (t.slice(0, m.ini) + (op == null ? '' : caso(m.t, op)) + t.slice(m.fin)).replace(/ {2,}/g, ' '), null);
+  SEL = null; actualizar(); pantallaRev(true);
+}
+
+// Todas las palabras marcadas, juntas, contadas: la más repetida primero
+function rankingMarcas(){
+  const c = {};
+  Object.keys(R).forEach(k => marcas(k, txtDe(k)).forEach(m => {
+    const w = m.t.toLowerCase(), e = c[w] ||= { t: w, n: 0, reglas: new Set(), informes: new Set() };
+    e.n++; e.reglas.add(m.r.astro ? 'astro' : 'palabra'); e.informes.add(k);
+  }));
+  return Object.values(c).sort((a, b) => b.n - a.n || a.t.localeCompare(b.t));
+}
+// Astros de la lista que aparecen en un texto (no son errores: se editan completos en 🪐)
+function astrosEn(txt){
+  const a = getL('astros').split('\n').map(x => x.trim()).filter(Boolean);
+  if (!a.length || !txt) return [];
+  const re = new RegExp('(?<![\\p{L}\\p{N}])(?:' + a.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}])', 'giu');
+  return [...new Set([...txt.matchAll(re)].map(m => m[0]))];
+}
+// Pantalla 🪐 Astros: cada informe que menciona astros, completo y editable (se cambia el informe, no la planilla)
+function pantallaAst(){
+  const V = $('#vAst'); V.innerHTML = ''; ver('Ast');
+  V.append(h('div', { className: 'btns' }, h('button', { className: 'btn', textContent: '← Volver a la planilla', onclick: () => ver('Plan') })));
+  const ks = Object.keys(R).filter(k => astrosEn(txtDe(k)).length);
+  if (!ks.length) return V.append(h('p', { className: 'nota ok', textContent: 'Ningún informe menciona astros ✅' }));
+  V.append(h('p', { className: 'nota', textContent: `${ks.length} informe${ks.length === 1 ? '' : 's'} mencionan astros. Editá el texto completo: se guarda en el informe.` }));
+  ks.forEach(k => {
+    const ta = h('textarea', { value: txtDe(k), oninput: () => { sync(k, ta.value, ta); contar(); actualizar(); } });
+    V.append(h('div', { className: 'it' }, h('div', { className: 't', textContent: tit(R[k][0].i) }),
+      h('div', { className: 's', textContent: k + ' · astros: ' + astrosEn(txtDe(k)).join(', ') }), ta));
+  });
+}
+$('#bast').onclick = () => pantallaAst();
+let VERRANK = false;   // false: por informe (como antes) · true: ranking por palabra
+// ---- Pantalla ⚠ Revisar (opcional: corregir palabras marcadas, como en Word) ----
+function pantallaRev(keep){
+  const V = $('#vRev'); V.innerHTML = ''; ver('Rev', !keep);
+  V.append(h('div', { className: 'btns' }, h('button', { className: 'btn', textContent: '← Volver a la planilla', onclick: () => ver('Plan') }), h('button', { className: 'btn', textContent: '☰ Listas', onclick: abrirMenu }),
+    h('button', { className: 'btn' + (VERRANK ? ' on' : ''), textContent: VERRANK ? '↩ Ver por informe' : '📊 Ver por palabra', onclick: () => { VERRANK = !VERRANK; pantallaRev(); } })));
+  if (VERRANK){
+    const rk = rankingMarcas(), total = rk.reduce((a, x) => a + x.n, 0);
+    if (!rk.length) return V.append(h('p', { className: 'nota ok', textContent: 'Sin advertencias ✅' }));
+    V.append(h('p', { className: 'nota', textContent: `${total} advertencias en ${rk.length} palabra${rk.length === 1 ? '' : 's'} distinta${rk.length === 1 ? '' : 's'}. De la más repetida a la menos repetida.` }));
+    rk.forEach((x, i) => V.append(h('div', { className: 'item' },
+      h('b', { textContent: `${i + 1}. ${x.t}` }),
+      h('div', { className: 's', textContent: `${x.n} ${x.n === 1 ? 'vez' : 'veces'} · ${[...x.reglas].join(', ')} · en ${x.informes.size} informe${x.informes.size === 1 ? '' : 's'}` }))));
+    return;
+  }
+  let n = 0;
+  Object.keys(R).forEach(k => {
+    const t = txtDe(k), ms = marcas(k, t); if (!ms.length) return; n++;
+    const card = h('div', { className: 'it' }, h('div', { className: 't', textContent: tit(R[k][0].i) }), h('div', { className: 's', textContent: k }));
+    const box = h('div', { className: 'rv' }); let p = 0;
+    ms.forEach(m => {
+      box.append(t.slice(p, m.ini), h('mark', { textContent: m.t, onclick: () => { SEL = SEL && SEL.k === k && SEL.ini === m.ini ? null : { k, ini: m.ini }; pantallaRev(true); } }));
+      p = m.fin;
+    });
+    box.append(t.slice(p)); card.append(box);
+    const s = ms.find(m => SEL && SEL.k === k && SEL.ini === m.ini);
+    if (s){
+      const ch = h('div', { className: 'chips' });
+      s.r.o.forEach(o => ch.append(h('button', { className: 'chip', textContent: caso(s.t, o), onclick: () => aplicar(k, s, o) })));
+      ch.append(h('button', { className: 'chip', textContent: 'Quitar', onclick: () => aplicar(k, s, null) }),
+        h('button', { className: 'chip', textContent: 'Dejar así', onclick: () => { IGN.add(k + '|' + s.r.n); SEL = null; actualizar(); pantallaRev(true); } }));
+      ch.append(h('button', { className: 'chip', textContent: '＋ Otra…', onclick: () => nueva(k, s) }));
+      card.append(ch);
+    }
+    V.append(card);
+  });
+  if (!n) V.append(h('p', { className: 'nota ok', textContent: 'Sin advertencias ✅' }));
+}
+// Escribir una opción nueva en el momento; si es una palabra de tu lista, se puede guardar como opción para la próxima
+function nueva(k, m){
+  const x = (prompt('Escribí el texto que va en lugar de “' + m.t + '”:') || '').trim(); if (!x) return;
+  if (m.r.raw && confirm('¿Guardar “' + x + '” como opción nueva para esta palabra, para las próximas veces?')){
+    const L = getL('palabras').split('\n').map(l => l.trim() === m.r.raw ? (l.includes(' = ') ? l + ' | ' + x : l + ' = ' + x) : l).join('\n');
+    try { localStorage.setItem('lista_rev', L); } catch {} RG = null;
+  }
+  aplicar(k, m, x);
+}
+
+// ---- Menú ☰ y editor de listas ----
+function pantallaLst(e){
+  const E = EDS[e], V = $('#vLst'), ta = h('textarea', { value: getL(e) }); V.innerHTML = ''; ver('Lst'); ta.style.minHeight = '320px';
+  V.append(h('h2', { textContent: E.t }), h('p', { className: 'nota', textContent: E.ay }), ta, h('div', { className: 'btns' },
+    h('button', { className: 'btn pri', textContent: 'Guardar', onclick: () => {
+      try { localStorage.setItem(E.k, ta.value); } catch {} RG = null; IGN.clear(); guardarRS();
+      if (e === 'partes' && P && Object.keys(R).length){ asignar(); guardarRS(true); restaurar(ENC); contar(); dibujar(); actualizar(); ver('Plan'); return toast('Partes guardadas'); }
+      actualizar(); toast('Guardado');
+    } }),
+    h('button', { className: 'btn', textContent: 'Volver a la inicial', onclick: () => { ta.value = E.d; } }),
+    h('button', { className: 'btn', textContent: '← Volver', onclick: () => ver('Plan') })));
+}
+function abrirMenu(){
+  const o = h('div', { className: 'ov', onclick: () => o.remove() }), m = h('div', { className: 'dm', onclick: ev => ev.stopPropagation() });
+  const it = (t, f) => m.append(h('button', { className: 'btn', textContent: t, onclick: () => { o.remove(); f(); } }));
+  m.append(h('h2', { textContent: 'Variables' }));
+  it('💾 Guardar respaldo (.json)', bajarRS);
+  it('📝 Palabras y sinónimos', () => pantallaLst('palabras'));
+  it('🪐 Astros que no deben aparecer', () => pantallaLst('astros'));
+  it('🔀 Partes por astro', () => pantallaLst('partes'));
+  o.append(m); document.body.append(o);
+}
+$('#bmenu').onclick = abrirMenu;
+
+
+// ---- Pantalla 💾 Confirmar: informes y partes (Mercurio/Venus) se guardan en el archivo y quedan también en el respaldo ----
+function abrirConf(){ bajarInformes(); }
+
+// ---- Pantalla 🔁 Partes (Mercurio y Venus): la parte 1 viene del archivo; las apariciones 2, 3, 4… se escriben acá y quedan en el respaldo ----
+function pantallaPartes(){
+  const V = $('#vLst'), g = {}; V.innerHTML = ''; ver('Lst');
+  V.append(h('div', { className: 'btns' }, h('button', { className: 'btn', textContent: '← Volver a la planilla', onclick: () => ver('Plan') }), h('button', { className: 'btn pri', textContent: '💾 Guardar cambios', onclick: () => abrirConf() })));
+  P.instrucciones.filter(i => i.accion === 'rellenar_con_base' && i.v && i.parte > 1).sort((a, b) => a.desde.localeCompare(b.desde)).forEach(i => (g[i.clave_nube] ||= []).push(i));
+  let n = 0;
+  Object.keys(g).forEach(b => {
+    const os = g[b]; if (!os.some(i => !parteTxt(i)) && !pendP().includes(b)) return; n++;
+    const card = h('div', { className: 'it' }, h('div', { className: 't', textContent: `${os[0].astro} · Casa ${os[0].casa} · ${os[0].signo}` }),
+      h('div', { className: 's', textContent: `${b} · la parte 1 es el informe del archivo; acá van las partes 2 a ${os[os.length - 1].parte} · ${os.filter(i => parteTxt(i)).length} de ${os.length} completas${pendP().includes(b) ? ' · ⚠ sin guardar en el archivo' : ''}` }));
+    card.append(h('details', { open: true }, h('summary', { textContent: 'Informe original del archivo (parte 1, para copiar)' }), h('div', { className: 'rv', textContent: ENC[b] || 'No hay informe original en el archivo.' })));
+    os.forEach(i => {
+      const sobra = i.parte > i.maxp, ta = h('textarea', { value: T[i.campo] || '', disabled: sobra });
+      ta.oninput = () => { sync(rk(i), ta.value, null); contar(); actualizar(); };
+      card.append(h('div', { className: 's', textContent: `Parte ${i.parte} · ${rango(i)}` + (sobra ? ` · supera el máximo de ${i.maxp} partes (subilo en ☰ → Partes)` : '') }), ta);
+      if (!sobra) card.append(h('button', { className: 'chip', textContent: 'Copiar el original acá', onclick: () => { ta.value = ENC[b] || ''; ta.oninput(); } }));
+    });
+    V.append(card);
+  });
+  if (!n) V.append(h('p', { className: 'nota ok', textContent: 'No falta ninguna parte ✅' }));
+  V.append(h('div', { className: 'btns' }, h('button', { className: 'btn pri', textContent: '💾 Guardar cambios', onclick: () => abrirConf() })));
+}
+$('#bpar').onclick = pantallaPartes;
+$('#brev').onclick = () => pantallaRev();
+$('#bgua').onclick = abrirConf;
+
+function dibujar(){
+  const L = $('#lista'); L.innerHTML = ''; R = {};
+  P.instrucciones.forEach(i => {
+    if ((i.tipo === 'seccion' && i.titulo) || i.tipo === 'mes') L.append(h('h2', { textContent: i.titulo }));
+    if (i.tipo === 'aspecto_largo') L.append(h('div', { className: 'asp', textContent: `${rango(i)} · ${i.astro} ${ASP[i.aspecto] || i.aspecto} ${i.con} (${i.origen})` }));
+    if (!i.campo) return;
+    const base = i.accion === 'rellenar_con_base';
+    const titulo = i.tipo === 'tendencia_mes' ? 'Tendencia general del mes' : i.tipo === 'seccion' ? i.titulo
+      : i.tipo === 'tramo_signo' ? `↳ ${i.signo} · ${rango(i)}` : `${i.astro} · casa ${i.casa} · ${i.signo} · ${rango(i)}` + (i.maxp > 1 ? ' · parte ' + i.parte : '');
+    const e = { i, card: h('div', { className: 'it' }), sub: h('div', { className: 's' }), ta: h('textarea') };
+    e.ta.value = T[i.campo] || '';
+    e.ta.oninput = () => { if (base) sync(rk(i), e.ta.value, e.ta); else { T[i.campo] = e.ta.value; persistirManual(i.campo, e.ta.value); } actualizar(); };
+    e.card.append(h('div', { className: 't', textContent: titulo }), e.sub, e.ta);
+    if (base){ e.ta.disabled = !!(i.v && i.parte > i.maxp); (R[rk(i)] ||= []).push(e); pintar(e); }
+    
+    else e.sub.textContent = '✍ para escribir a mano' + (i.tema ? ' · ' + i.tema : '');
+    L.append(e.card);
+  });
+}
+
+// ---- Descargas ----
+function bajar(blob, nombre){ const a = h('a', { href: URL.createObjectURL(blob), download: nombre }); document.body.append(a); a.click(); a.remove(); }
+const seguir = () => { const v = vacios(), nv = sinParte().length; return (!v.length && !nv) || confirm(`Todavía hay ${v.length} informes y ${nv} partes sin completar (esos campos saldrán vacíos).\n\n¿Descargar igual?`); };
+$('#bjson').onclick = () => seguir() && bajar(new Blob([JSON.stringify({ ...P, rellenos: T }, null, 1)], { type: 'application/json' }), `planilla_rellenada_${P.informe?.inicio || ''}.json`);
+
+// ---- Archivo para la app "Informes de tránsitos" (formato que ella lee) ----
+// Contrato con esa app: { instrucciones, informe, rellenos: { campo: texto } }.
+// Los campos base usan el mismo "campo" de la planilla. Los aspectos largos se identifican
+// igual que en esa app: asp|astro_id|aspecto|con_id|origen|desde (ella los vuelve a armar así).
+function paqueteTransitos(){
+  const rellenos = {};
+  P.instrucciones.forEach(i => {
+    if (!i.campo) return;
+    const c = i.tipo === 'aspecto_largo' ? `asp|${i.astro_id}|${i.aspecto}|${i.con_id}|${i.origen}|${i.desde}` : i.campo;
+    const t = (T[i.campo] || '').trim();
+    if (t) rellenos[c] = T[i.campo];
+  });
+  return { ...P, rellenos, formato: 'planilla_para_transitos', version: 1, exportado: new Date().toISOString() };
+}
+$('#bpaq').onclick = () => {
+  if (!P) return;
+  const v = vacios().length, nv = sinParte().length;
+  bajar(new Blob([JSON.stringify(paqueteTransitos(), null, 1)], { type: 'application/json' }), `planilla_transitos_${P.informe?.inicio || ''}_${P.informe?.fin || ''}.json`);
+  toast(v || nv ? `Archivo guardado. Faltan ${v} informes y ${nv} partes: la otra app los completa.` : 'Archivo guardado con todo cargado ✅');
+};
+
+const enc = new TextEncoder();
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(arch){
+  const parts = [], cen = []; let off = 0;
+  for (const f of arch){
+    const nm = enc.encode(f.name), crc = crc32(f.data), n = f.data.length, lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(12, 33, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, n, true); lh.setUint32(22, n, true); lh.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(lh.buffer), nm, f.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(14, 33, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, n, true); ch.setUint32(24, n, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    cen.push(new Uint8Array(ch.buffer), nm); off += 30 + nm.length + n;
+  }
+  const sz = cen.reduce((a, b) => a + b.length, 0), fin = new DataView(new ArrayBuffer(22));
+  fin.setUint32(0, 0x06054b50, true); fin.setUint16(8, arch.length, true); fin.setUint16(10, arch.length, true); fin.setUint32(12, sz, true); fin.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(fin.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const par = (t, o = {}) => `<w:p><w:r><w:rPr>${o.b ? '<w:b/>' : ''}${o.g ? '<w:color w:val="777777"/>' : ''}${o.sz ? `<w:sz w:val="${o.sz}"/>` : ''}</w:rPr><w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`;
+$('#bdoc').onclick = () => {
+  if (!seguir()) return;
+  const inf = P.informe || {};
+  let c = par(`Planilla · ${fch(inf.inicio)} → ${fch(inf.fin)}`, { b: 1, sz: 36 }) + par(inf.natal ? 'Carta: ' + inf.natal : '', { g: 1 });
+  P.instrucciones.forEach(i => {
+    if (i.tipo === 'seccion' || i.tipo === 'mes') c += par('') + par(i.titulo, { b: 1, sz: 30 });
+    else if (i.tipo === 'aspecto_largo') c += par(`${rango(i)} · ${i.astro} ${ASP[i.aspecto] || i.aspecto} ${i.con} (${i.origen})`, { g: 1 });
+    else if (i.campo){
+      const t = i.tipo === 'tendencia_mes' ? 'Tendencia general del mes' : i.tipo === 'tramo_signo' ? `${i.signo} · ${rango(i)}` : `${i.astro} · casa ${i.casa} · ${i.signo} · ${rango(i)}` + (i.maxp > 1 ? ' · parte ' + i.parte : '');
+      if (i.tipo !== 'seccion') c += par('') + par(t, { b: 1, sz: 24 });
+      (T[i.campo] || '').split('\n').forEach(l => { if (l.trim() || i.tipo === 'seccion') c += par(l); });
+    }
+  });
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  bajar(zip([
+    { name: '[Content_Types].xml', data: enc.encode(H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>') },
+    { name: '_rels/.rels', data: enc.encode(H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>') },
+    { name: 'word/document.xml', data: enc.encode(H + `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${c}</w:body></w:document>`) }
+  ]), `planilla_rellenada_${inf.inicio || ''}.docx`);
+};
+
+// ---- Informe ordenado (formato de la muestra): títulos, fechas en viñetas, calendario por mes, sin marcas internas ----
+const fLarga = s => { const [a, m, d] = s.split('-'); return `${+d} de ${MES[m - 1]} de ${a}`; };
+const parrafos = t => (t || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => par(l)).join('');
+function docOrdenado(){
+  const inf = P.informe || {};
+  const W = 9638, AZUL = '1F4E79', ROJO = 'C00000', MES_F = '2E75B6';
+  const pr = (o = {}) => `<w:rPr>${o.b ? '<w:b/>' : ''}${o.c ? `<w:color w:val="${o.c}"/>` : ''}${o.sz ? `<w:sz w:val="${o.sz}"/>` : ''}</w:rPr>`;
+  const pp = (t, o = {}) => `<w:p><w:pPr><w:spacing w:before="${o.sp || 0}" w:after="${o.sp || 0}"/>${o.jc ? `<w:jc w:val="${o.jc}"/>` : ''}</w:pPr><w:r>${pr(o)}<w:t xml:space="preserve">${esc(t)}</w:t></w:r></w:p>`;
+  const celda = (cont, fill, lado) => `<w:tc><w:tcPr><w:tcW w:w="${W}" w:type="dxa"/>${lado ? `<w:tcBorders><w:left w:val="single" w:sz="36" w:space="0" w:color="${lado}"/></w:tcBorders>` : ''}${fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : ''}</w:tcPr>${cont || '<w:p/>'}</w:tc>`;
+  const tabla = c => `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblCellMar><w:top w:w="100" w:type="dxa"/><w:left w:w="240" w:type="dxa"/><w:bottom w:w="100" w:type="dxa"/><w:right w:w="240" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${W}"/></w:tblGrid><w:tr>${c}</w:tr></w:tbl>`;
+  const SEP = '<w:p><w:pPr><w:spacing w:before="0" w:after="160"/></w:pPr></w:p>';
+  const banda = (lineas, fill) => tabla(celda(lineas.map(l => pp(l.t, { b: 1, c: 'FFFFFF', sz: l.sz, jc: 'center', sp: l.sp })).join(''), fill, null)) + SEP;
+  const parrafos = t => (t || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => pp(l, { sp: 60 })).join('');
+  let out = '', cuerpo = '';
+  const flush = () => { if (cuerpo){ out += tabla(celda(cuerpo, null, AZUL)) + SEP; cuerpo = ''; } };
+  const anios = [inf.inicio, inf.fin].filter(Boolean).map(x => x.slice(0, 4));
+  const titulo = [{ t: 'TRÁNSITOS PLANETARIOS' + (anios.length ? ' DEL AÑO ' + (anios.length === 2 && anios[0] !== anios[1] ? anios[0] + ' - ' + anios[1] : anios[0]) : ''), sz: 44, sp: 160 }];
+  if (inf.inicio && inf.fin) titulo.push({ t: fLarga(inf.inicio) + ' al ' + fLarga(inf.fin), sz: 24, sp: 120 });
+  out += banda(titulo, ROJO);
+  let enMes = false;
+  P.instrucciones.forEach(i => {
+    if (i.tipo === 'seccion'){
+      flush(); out += banda([{ t: i.titulo.toUpperCase(), sz: 28, sp: 120 }], AZUL);
+      cuerpo += parrafos(T[i.campo] || '');
+    }
+    else if (i.tipo === 'mes'){
+      flush();
+      if (!enMes){ out += banda([{ t: 'TRÁNSITOS POR MES', sz: 28, sp: 120 }], AZUL); enMes = true; }
+      out += banda([{ t: i.titulo.toUpperCase(), sz: 24, sp: 80 }], MES_F);
+    }
+    else if (i.tipo === 'tendencia_mes'){
+      const t = T[i.campo] || '';
+      if (!t.trim()) return;
+      cuerpo += pp('▸ Tendencia general del mes', { b: 1, c: AZUL, sp: 60 }) + parrafos(t);
+      flush();
+    }
+    else if ((i.tipo === 'periodo' || i.tipo === 'tramo_signo') && i.campo){
+      const t = T[i.campo] || '';
+      if (!t.trim()) return;
+      cuerpo += pp('• ' + (i.desde === i.hasta ? fLarga(i.desde) : fLarga(i.desde) + ' → ' + fLarga(i.hasta)), { b: 1, c: AZUL, sp: 60 }) + parrafos(t);
+    }
+  });
+  flush();
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>';
+  return zip([
+    { name: '[Content_Types].xml', data: enc.encode(H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>') },
+    { name: '_rels/.rels', data: enc.encode(H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>') },
+    { name: 'word/document.xml', data: enc.encode(H + `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${out}${sect}</w:body></w:document>`) }
+  ]);
+}
+$('#bord').onclick = () => {
+  if (!seguir()) return;
+  const inf = P.informe || {};
+  bajar(docOrdenado(), `transitos_${inf.inicio || ''}.docx`);
+};
+
+// ---- Arranque: no reabre nada ni consulta el archivo. Primero se elige el archivo más nuevo (Actualizar). ----
+(() => {
+  estadoRS();
+  $('#res').className = 'nota';
+  $('#res').textContent = 'Para empezar: tocá 🔄 Actualizar con el archivo más nuevo y elegí el archivo de Descargas. Después cargá la planilla.';
+})();
+</script>
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
